@@ -1,21 +1,34 @@
-# Savannah product demo
+# Savannah pilot demo
 
-This is a clickable 5-step walkthrough of Savannah, a system that predicts medicine stock-outs in hospitals, drafts purchase orders and pools orders across hospitals for bulk discounts.
+This is a clickable walkthrough of the proposed 12-month predictive cash-pharmacy pilot between Savannah Inventory Partners and The Nairobi Hospital. It follows the Board and Technical Scoping Package and the pilot deck.
 
-**All data in this demo is simulated.** No patient or hospital data is used.
+**All figures are simulated, and no patient information is used.**
 
-## Steps
+## Screens
 
-The demo opens on an intro screen that sets out the problem. It then walks through five steps:
+The demo opens with the problem: $10.0M monthly revenue, of which 45% is pharmacy and 25% of pharmacy is paid in cash. Then it walks through seven steps.
 
-1. **Prescriptions in.** Raw prescription entries become structured consumption events.
-2. **Forecast.** Stock on hand compared with forecast daily use, with a stock-out warning 14 days ahead.
-3. **Purchase order.** The order quantity is worked out from the forecast, the 6-day supplier lead time and safety stock.
-4. **Group buying.** Demand from 5 facilities is pooled to reach Tier 1 distributor pricing (12% lower).
-5. **Impact.** Quarterly KPIs for hospital finance and medical directors.
+1. **Integration (Head of ICT).** The data flow from the ERP, through the hospital-side edge filter that strips patient data, to Savannah and back as a draft PO. It lists the three endpoints (`GET /dispensing/cash-velocity`, `GET /inventory/stock-on-hand`, `POST /procurement/draft-po`), shows sample payloads and covers the 10–14 day sandbox-to-live plan.
+2. **Formulary (Chief Pharmacist).** Cash SKUs scored on velocity, margin, lead time and expiry risk, a proposed 72-SKU Day-1 basket, and the seasonal demand signal from Savannah's 7-hospital dataset.
+3. **Forecast.** Stockout-censored demand (the ERP logs zero while patients are turned away), a 5-day forecast, an accuracy backtest, expiry throttling and first-expiry-first-out alerts.
+4. **Draft PO (Chief Pharmacist and Finance).** A 5-day draft PO totalling exactly the $140,977 float, how one line was sized, and the two-step approve-and-release flow with an audit log.
+5. **Cash cycle (CFO).** The ring-fenced float revolving every 5, 7 or 10 days, and the monthly portal statement.
+6. **Scorecard (Board).** The monthly Board health-economics scorecard: fill rate, stockouts, write-offs, forecast accuracy, inventory turns and liquidity, with 12-month cumulative scenarios of $3.73M, $2.70M and $1.89M.
+7. **Phase 2 (Savannah admin).** The 7-hospital dataset network (5,447,075 anonymized datapoints) and an example of pooled buying.
 
-Use the **Next** and **Back** buttons or the arrow keys to move between steps. To open a specific step directly, add `#step-3` (or any step number) to the end of the URL.
+## Pilot economics used
 
-## Running it
+| Item | Value |
+|---|---|
+| Float | $140,977 |
+| Sales per 5-day cycle | $187,500 (a 33% markup, or 24.8% gross margin) |
+| Expiry and stockout savings | 8% of cost |
+| Fee | 3% of transactions + 3% of verified savings |
 
-The whole demo is one file, `index.html`, with no build step and no server. You can open it in any browser or host it on GitHub Pages.
+These match slides 20–22 of the pilot deck.
+
+## Using it
+
+Use the **Next** and **Back** buttons or the arrow keys to move between screens. To open a screen directly, add `#step-1` to `#step-7` to the end of the URL.
+
+The whole demo is one file, `index.html`, with no build step and no server.
