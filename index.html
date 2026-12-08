@@ -37,6 +37,8 @@ code{font-family:var(--mono);font-size:13px;background:var(--tint);padding:1px 6
 /* Utility bar + header */
 .utility{background:var(--tint);font-size:14px;color:var(--ink-2)}
 .utility .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px}
+.utility a.switch{color:var(--accent);font-weight:500;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.utility a.switch:hover{color:var(--accent-hover)}
 .utility .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--sun);margin-right:8px;vertical-align:1px}
 header.site{border-bottom:1px solid var(--line);background:var(--canvas);position:sticky;top:0;z-index:5}
 header.site .wrap{display:flex;align-items:center;gap:20px;min-height:72px}
@@ -363,7 +365,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:24p
 <div class="utility">
   <div class="wrap">
     <span><span class="dot" aria-hidden="true"></span>Pilot proposal demo for The Nairobi Hospital. All figures are simulated and no patient information is used.</span>
-    <span class="org">Savannah Inventory Partners, Nairobi</span>
+    <a class="switch" href="platform/">Switch to the platform overview demo</a>
   </div>
 </div>
 

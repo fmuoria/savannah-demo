@@ -2,6 +2,13 @@
 
 This is a clickable walkthrough of the proposed 12-month predictive cash-pharmacy pilot between Savannah Inventory Partners and The Nairobi Hospital. It follows the Board and Technical Scoping Package and the pilot deck.
 
+The repo holds two demos, each with a link at the top to switch to the other:
+
+| Demo | Link | What it shows |
+|---|---|---|
+| The Nairobi Hospital pilot | `/` | The single-hospital, cash-pharmacy pilot in the scoping package (described below) |
+| Platform overview | `/platform/` | The wider product: diagnoses and treatment demand, a Savannah credit line, a multi-hospital admin view, pooled buying and network-wide savings, using fictional hospitals |
+
 **All figures are simulated, and no patient information is used.**
 
 ## Screens
